@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NeoAI Chat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="NeoAI – a smart AI-style chatbot that answers questions and roasts you playfully.">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #020617, #000);
+    color: #e5e7eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.chatbox {
+    width: 380px;
+    height: 520px;
+    background: #020617;
+    border-radius: 18px;
+    box-shadow: 0 0 40px #38bdf8;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.header {
+    padding: 15px;
+    text-align: center;
+    background: #020617;
+    border-bottom: 1px solid #0f172a;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 18px;
+    color: #38bdf8;
+}
+
+.header small {
+    color: #9ca3af;
+}
+
+.messages {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+}
+
+.msg {
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.user {
+    text-align: right;
+    color: #22c55e;
+}
+
+.ai {
+    text-align: left;
+    color: #38bdf8;
+}
+
+.controls {
+    padding: 10px;
+    border-top: 1px solid #0f172a;
+}
+
+.controls input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: #020617;
+    border-top: 1px solid #0f172a;
+}
+
+button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.send {
+    background: #38bdf8;
+    color: black;
+}
+
+.roast {
+    background: #ef4444;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chatbox">
+    <div class="header">
+        <h1>🤖 NeoAI</h1>
+        <small>Smart • Fast • Slightly Savage</small>
+    </div>
+
+    <div class="messages" id="messages">
+        <div class="msg ai">Hello 👋 Ask me anything.</div>
+    </div>
+
+    <div class="controls">
+        <input type="text" id="input" placeholder="Ask something..." />
+    </div>
+
+    <div class="footer">
+        <button class="send" onclick="sendMessage()">Send</button>
+        <button class="roast" onclick="toggleRoast()">Roast: OFF</button>
+    </div>
+</div>
+
+<script>
+let roastMode = false;
+
+const answers = [
+    "That’s an interesting question!",
+    "Here’s the simple answer: think clearly and take action.",
+    "I’d say start small and improve step by step.",
+    "That depends, but consistency usually wins.",
+    "Good question — most people never ask that."
+];
+
+const roasts = [
+    "Bold question for someone who Googles everything 😏",
+    "I respect the confidence… even if it’s slightly misplaced.",
+    "Not gonna lie, that question needs some grinding.",
+    "I’ve seen better ideas at 3AM, but okay.",
+    "Relax, genius — we’ll figure it out together."
+];
+
+function sendMessage() {
+    const input = document.getElementById("input");
+    const text = input.value.trim();
+    if (!text) return;
+
+    addMessage(text, "user");
+    input.value = "";
+
+    setTimeout(() => {
+        let reply = "";
+
+        if (roastMode && Math.random() > 0.5) {
+            reply = roasts[Math.floor(Math.random() * roasts.length)];
+        } else {
+            reply = answers[Math.floor(Math.random() * answers.length)];
+        }
+
+        addMessage(reply, "ai");
+    }, 600);
+}
+
+function addMessage(text, type) {
+    const messages = document.getElementById("messages");
+    const div = document.createElement("div");
+    div.className = "msg " + type;
+    div.innerText = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function toggleRoast() {
+    roastMode = !roastMode;
+    document.querySelector(".roast").innerText = roastMode ? "Roast: ON" : "Roast: OFF";
+}
+</script>
+
+</body>
+</html>
